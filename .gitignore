@@ -1,0 +1,41 @@
+# Local task material and downloaded assets
+_work/
+assets/
+downloads/
+asset-downloads/
+models/
+hdri/
+
+# Generated renders, frames, scenes, and logs
+renders/
+render-output/
+output/
+outputs/
+frames/
+*.blend
+*.blend1
+*.blend2
+*.mp4
+*.mov
+*.webm
+*.exr
+*.log
+timing.json
+contact-sheet*.jpg
+contact-sheet*.png
+portal.png
+
+# Credentials and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# OS and Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# Keep the documented public demo path eligible for publication.
+!docs/demo.gif
