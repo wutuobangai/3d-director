@@ -69,14 +69,19 @@ for kit in ('city-kit-suburban', 'city-kit-roads'):
     if not marker.is_file():
         if folder.exists():
             raise RuntimeError('Existing unverified kit directory; choose a fresh output directory')
-        links = Links()
-        links.feed(curl(page).decode('utf-8'))
-        candidates = [urljoin(page, href) for href in links.hrefs
-                      if '.zip' in href and kit in href]
-        candidates = [url for url in candidates if urlparse(url).hostname in ('kenney.nl', 'www.kenney.nl')]
-        if not candidates:
-            raise RuntimeError('No official ZIP link found on ' + page)
-        download(candidates[0], archive)
+        # Kenney now uses dynamic signed downloads. Reuse a manually downloaded
+        # official archive instead of requesting or logging a signed URL.
+        if not archive.is_file():
+            links = Links()
+            links.feed(curl(page).decode('utf-8'))
+            candidates = [urljoin(page, href) for href in links.hrefs
+                          if '.zip' in href and kit in href]
+            candidates = [url for url in candidates if urlparse(url).hostname in ('kenney.nl', 'www.kenney.nl')]
+            if not candidates:
+                raise RuntimeError('Official ZIP link is not exposed on this page. Download manually from '
+                                   + page + ' and save the ZIP as ' + str(archive)
+                                   + ', then rerun; or render without --asset-dir.')
+            download(candidates[0], archive)
         with zipfile.ZipFile(archive) as z:
             # Validate before writing anything from an archive.
             for item in z.infolist():

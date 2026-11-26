@@ -1,5 +1,9 @@
 # 3d-director
 
+> Last checked: 2026-11-26. The asset download script was updated in this revision: Kenney's automatic download endpoint has changed, so the script now works with a manually downloaded official pack. Scripts pass a syntax check; rendering in Blender 5.x was not re-tested this time.
+
+> 3D animation director notes and Blender scripts by Ahao. Chinese guide: [README.zh-CN.md](https://github.com/wutuobangai/3d-director/blob/main/README.zh-CN.md). More hands-on AI practice (in Chinese): [cal.wutuobangai.com](https://cal.wutuobangai.com).
+
 **Turn a one-line idea into a stylized low-poly 3D explainer: a miniature town, moving tasks, and camera moves that make the system understandable.**
 
 [简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md) · [Complete example](references/workflow.md)
@@ -58,13 +62,13 @@ Run from the repository root or the installed skill directory. Each render needs
 
 ```bash
 # 1. Optional free CC0 assets; skip this for a primitive-only town.
-bash scripts/fetch_assets.sh assets
+# Optional Kenney download currently needs a manual download; skip for a primitive preview.
 
 # 2. Render a two-second, low-resolution preview and its contact sheet.
-bash scripts/render.sh town --asset-dir assets --palette pastel --preset golden --camera follow-path --resolution 640x360 --frames 48 --fps 24 --samples 16 --output-dir renders/preview-v001
+bash scripts/render.sh town --palette pastel --preset golden --camera follow-path --resolution 640x360 --frames 48 --fps 24 --samples 16 --output-dir renders/preview-v001
 
 # 3. ONLY after reviewing the preview MP4 and contact sheet: render 10 seconds.
-bash scripts/render.sh town --asset-dir assets --palette pastel --preset golden --camera follow-path --resolution 1920x1080 --frames 240 --fps 24 --samples 64 --output-dir renders/final-v001
+bash scripts/render.sh town --palette pastel --preset golden --camera follow-path --resolution 1920x1080 --frames 240 --fps 24 --samples 64 --output-dir renders/final-v001
 ```
 
 **Pause between commands 2 and 3:** inspect `renders/preview-v001/contact-sheet.jpg` and play `render.mp4` with your video player. The short starter preview compresses the route into two seconds; it does not establish the final ten-second pacing. For unchanged-timing excerpts and multiple shots, use the [complete workflow](references/workflow.md).

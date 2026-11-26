@@ -1,5 +1,9 @@
 # 3d-director
 
+> 最后核查：2026-11-26。这次改了素材下载脚本：Kenney 素材的自动下载入口变了，脚本改成用手动下载的官方素材包。脚本语法检查通过；没有重新跑 Blender 渲染，Blender 5.x 下的效果没有重新验。
+
+> 阿浩整理的 3D 动画导演资料与 Blender 脚本，先看[中文说明](https://github.com/wutuobangai/3d-director/blob/main/README.zh-CN.md)；更多 AI 实战做法在[资料站](https://cal.wutuobangai.com)。
+
 **把一句话讲成一段低多边形 3D 动画：搭一座小城，让包裹代表任务，用镜头带人看懂系统怎么运转。**
 
 [English](README.md) · [给 Agent 看的说明](SKILL.md) · [从需求到成片的例子](references/workflow.md)
@@ -58,13 +62,13 @@ cp -R SKILL.md scripts references LICENSE ~/.codex/skills/skill-3d-director/
 
 ```bash
 # 1. 下载免费的 CC0 素材；只用基础几何体时可以跳过。
-bash scripts/fetch_assets.sh assets
+# Kenney 下载入口已改，先跳过；默认用基础几何体出预览。素材可稍后从官网手动下载。
 
 # 2. 先渲染 2 秒小尺寸预览，同时生成抽帧总图。
-bash scripts/render.sh town --asset-dir assets --palette pastel --preset golden --camera follow-path --resolution 640x360 --frames 48 --fps 24 --samples 16 --output-dir renders/preview-v001
+bash scripts/render.sh town --palette pastel --preset golden --camera follow-path --resolution 640x360 --frames 48 --fps 24 --samples 16 --output-dir renders/preview-v001
 
 # 3. 看过预览视频和总图、确认可以后，再渲染 10 秒高清片。
-bash scripts/render.sh town --asset-dir assets --palette pastel --preset golden --camera follow-path --resolution 1920x1080 --frames 240 --fps 24 --samples 64 --output-dir renders/final-v001
+bash scripts/render.sh town --palette pastel --preset golden --camera follow-path --resolution 1920x1080 --frames 240 --fps 24 --samples 64 --output-dir renders/final-v001
 ```
 
 **第二条跑完先停一下，看图、看片。** 总图在 `renders/preview-v001/contact-sheet.jpg`，视频是同目录的 `render.mp4`，用你常用的播放器打开。
